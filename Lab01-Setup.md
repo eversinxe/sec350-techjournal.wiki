@@ -151,6 +151,32 @@ Figure out how to add either the ports (80,443 TCP) or services (http, https) re
 
 w01's default gateway is 10.0.17.2, we need to tell it that any address in your DMZ should route via your firewall’s WAN interface.  We do this with a static route on rw01.  Remember, your IP address will not be the same as the following illustration, so refer to your WAN assignment.  In this case, we are saying that anything addressed to the 172.16.50.0/29 network will go through the 10.0.17.1XX router.
 
+![image](https://user-images.githubusercontent.com/45649109/106508849-d9fe6080-649a-11eb-8b6a-413feec7ff12.png)
 
+Make sure to restart your network through the gui or from a privileged terminal command.
 
+## Configuring rsyslog services on log01
 
+log01 will be receiving syslog traffic from fw01 and web01.  Figure out how to allow UDP and TCP 514 for syslog traffic permanently.
+
+    # firewall-cmd --zone=public --add-port=514/udp --permanent
+    # firewall-cmd --zone=public --add-port=514/tcp --permanent
+    # firewall-cmd --reload
+
+On log01, the /etc/rsyslog.conf file needs to be modified to receive syslog messages over ports 514 tcp and udp.  Uncomment the appropriate lines (see below) and restart the rsyslog service.
+
+    # Provides UDP syslog reception
+    $ ModLoad imudp
+    $ UDPServerRun 514
+
+    # Provides TCP syslog reception
+    $ ModLoad imtcp
+    $ InputTCPServerRun 514
+
+You can check to see if rsyslog is listening appropriately to these ports
+
+    # sudo netstat -tupan | grep 514
+
+## Configuring rsyslog client on web01
+
+Create the following file: /etc/rsyslog.d/sec350.conf and restart rsyslog on web01
