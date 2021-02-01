@@ -180,3 +180,11 @@ You can check to see if rsyslog is listening appropriately to these ports
 ## Configuring rsyslog client on web01
 
 Create the following file: /etc/rsyslog.d/sec350.conf and restart rsyslog on web01
+
+![image](https://user-images.githubusercontent.com/45649109/106509424-9bb57100-649b-11eb-994b-5fbda45fdc98.png)
+
+the line in sec350.conf means:
+user=syslog facility
+notice=syslog priority
+@=UDP, @@ means TCP, so we are only going to send UDP
+172.16.50.5=Remote Syslog Server
