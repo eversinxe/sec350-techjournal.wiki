@@ -78,6 +78,11 @@ make sure you have successful ping:
 
 Web01 is a CentOS Web Server that should be placed on the DMZ Network with the IP Address of 172.16.50.3/29.  Ensure web01’s network adapter is on the SEC350-DMZ Network.
 
+![image](https://user-images.githubusercontent.com/45649109/106506499-d0bfc480-6497-11eb-8066-195d09816b06.png)
 
+Set the IP address and hostname 
+
+    # nmtui
+    # 
 
 
