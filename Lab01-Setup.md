@@ -102,4 +102,28 @@ Web01 is a CentOS Web Server that should be placed on the DMZ Network with the I
     # commit 
     # save
 
+![image](https://user-images.githubusercontent.com/45649109/106507425-07e2a580-6499-11eb-93e9-e68dce98d229.png)
 
+On web01, you should now be able to ping by IP address, but not hostname yet:
+
+    # ping 8.8.8.8
+
+## Configuring fw01 for DNS forwarding 
+
+Tell fw1 to forward DNS requests from the DMZ interface.
+
+    3 configure
+    # set service dns forwarding listen-address 172.16.50.2
+    # set service dns forwarding allow-from 172.16.50.0/29
+    # commit
+    # save
+
+You should now be able to ping by hostname from web01.
+
+    # ping -c1 google.com
+
+## Configuring log01
+
+Configure log01 with an IP address ending in .5.  Make sure log01 is on the DMZ network.
+
+    # nmtui
