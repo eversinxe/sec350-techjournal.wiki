@@ -25,6 +25,59 @@ Using the web browser connect to champlain.edu
 vyOS is a fully functional but console based network appliance.  Today we are going to deal with it as a router, saving firewall functionality for another class.  Your job will be to join fw01’s three network interfaces to the appropriate networks and provide routing and NAT service to clients residing on those networks.
 
 Adjust the network adapter settings so that they look like this.  Pay particular attention to the mapping of the Network Adapter to the named interface.
+![image](https://user-images.githubusercontent.com/45649109/106505184-f055ed80-6495-11eb-8ff9-7bb814748a79.png)
+
+Configure, Commit, Save and Exit … Learn this!
+VyOS configuration is very similar to Cisco.  Changes are made to the running configuration by entering “configure” mode.  These changes are applied to the running configuration via “commit”.  The changes persist after reload only if you “save” them.  You leave configuration mode via the “exit” command.
+
+**Setting the Hostname:**
+
+    # configure
+    # set system host-name fw1-jacob
+    # commit
+    # save
+    # exit
+
+Repeat exit until you get to a login prompt. Then you should see your new hostname, so go ahead and log in back to configure.
+
+**Interface Assignment**
+
+Note: First, check if eth0 is configured with a dhcp. If it is, then you will need to run the delete command as seen below to delete the DHCP configuration. If there is no dhcp configuration, then you do not & can skip it. This should be done for eth0 (only), & should not need it for other interfaces that you just added.
+
+    # delete interfaces ethernet eth0 address dhcp 
+    # set interfaces ethernet eth0 address 10.0.17.118/24
+    # set interfaces ethernet eth1 address 172.16.50.2/29
+    # set interfaces ethernet eth2 address 172.16.150.2/24
+    # commit
+    # save
+
+Should always set a description on each interface. 
+
+    # configure
+    # set interfaces ethernet eth0 description SEC350-WAN
+    # set interfaces ethernet eth1 description JACOB-DMZ
+    # set interfaces ethernet eth2 description JACOB-LAN
+    # commit 
+    # save
+    # exit
+
+## Gateway and DNS
+
+The SEC350-WAN interface on fw01 needs to be informed on how to get out to the internet.  We will set both the default gateway and DNS server to the SEC350-Gateway Firewall at 10.0.17.2.
+
+    # set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+    # set system name [PRESS TAB AFTER THIS COMMAND]
+    # set system name-server 10.0.17.2
+    # commit 
+    # save
+make sure you have successful ping:
+
+    # ping -c1 google.com
+
+## Configuring web01
+
+Web01 is a CentOS Web Server that should be placed on the DMZ Network with the IP Address of 172.16.50.3/29.  Ensure web01’s network adapter is on the SEC350-DMZ Network.
+
 
 
 
