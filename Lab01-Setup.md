@@ -80,9 +80,26 @@ Web01 is a CentOS Web Server that should be placed on the DMZ Network with the I
 
 ![image](https://user-images.githubusercontent.com/45649109/106506499-d0bfc480-6497-11eb-8066-195d09816b06.png)
 
-Set the IP address and hostname 
+**Set the IP address and hostname **
 
     # nmtui
-    # 
+
+![image](https://user-images.githubusercontent.com/45649109/106506835-3f048700-6498-11eb-95ab-24869ab37e63.png)
+
+**Add a sudo user **
+
+    # adduser jacob
+    # passwd jacob
+    # usermod -aG wheel jacob
+
+## Configuring fw01 for NAT and DNS forwarding on fw01
+
+    # configure
+    # set nat source rule 10 description "NAT FROM DMZ TO WAN"
+    # set nat source rule 10 outbound-interface eth0
+    # set nat source rule 10 source address 172.16.50.0/29
+    # set nat source rule 10 translation address masquerade
+    # commit 
+    # save
 
 
