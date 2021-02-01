@@ -127,3 +127,30 @@ You should now be able to ping by hostname from web01.
 Configure log01 with an IP address ending in .5.  Make sure log01 is on the DMZ network.
 
     # nmtui
+
+![image](https://user-images.githubusercontent.com/45649109/106507992-d0c0c400-6499-11eb-8cfd-ad258641c43a.png)
+
+## Configuring httpd on web01
+
+Figure out how to Install (if not already installed for you), enable and start httpd:
+
+    # sudo yum update httpd
+    # sudo yum install httpd 
+    # sudo systemctl enable httpd
+    # sudo systemctl start httpd
+
+## Configuring firewall on web01
+
+Figure out how to add either the ports (80,443 TCP) or services (http, https) required for your http server.  The sample below shows that the http and https services are allowed permanently through the firewalld firewall:
+
+    # firewall-cmd --zone=public --add-port=80/tcp --permanent
+    # firewall-cmd --zone=public --add-port=443/tcp --permanent
+    # firewall-cmd --reload
+
+## Testing httpd on web01 from rw01
+
+w01's default gateway is 10.0.17.2, we need to tell it that any address in your DMZ should route via your firewall’s WAN interface.  We do this with a static route on rw01.  Remember, your IP address will not be the same as the following illustration, so refer to your WAN assignment.  In this case, we are saying that anything addressed to the 172.16.50.0/29 network will go through the 10.0.17.1XX router.
+
+
+
+
