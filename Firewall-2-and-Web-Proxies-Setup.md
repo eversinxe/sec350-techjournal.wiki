@@ -17,14 +17,10 @@
 - Enter enable mode on fw01
 - This allows time to be synced with the external clocks
 
-    set firewall name DMZ-to-WAN rule 20 action accept
-
-    set firewall name DMZ-to-WAN rule 20 destination address 172.16.50.3
-
-    set firewall name DMZ-to-WAN rule 20 destination port 123
-
-    set firewall name DMZ-to-WAN rule 20 protocol udp
-
-    set firewall name DMZ-to-WAN rule 20 description "Allow web01 access to NTP services"
+    # set firewall name DMZ-to-WAN rule 20 action accept
+    # set firewall name DMZ-to-WAN rule 20 destination address 172.16.50.3
+    # set firewall name DMZ-to-WAN rule 20 destination port 123
+    # set firewall name DMZ-to-WAN rule 20 protocol udp
+    # set firewall name DMZ-to-WAN rule 20 description "Allow web01 access to NTP services"
 
 - Allow established connections from the WAN to the DMZ
